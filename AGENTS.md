@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Retrieval models live in `src/lib/retrieval.ts` and are hand-written; do not add an IR/search library. Why: the user requires self-implemented Boolean and VSM models with commented formulas.
+- Each preprocessing stage is its own exported function in `src/lib/preprocess.ts`; stemming uses `sastrawijs`. Why: stages must be demonstrable one by one.
+- The corpus is fetched in the browser from `/data/documents.json` via `src/hooks/use-corpus.ts`; no backend and no dummy data. Why: user requirement.
+- Evaluation metrics are pure functions in `src/lib/evaluation.ts`, covered by `src/test/evaluation.test.ts`; judgments persist in localStorage via `src/hooks/use-evaluation.ts`. Why: keeps formulas testable and storage in one place.
+- `src/types/sastrawijs.d.ts` declares the package's types. Why: its package.json "exports" hides the bundled typings.

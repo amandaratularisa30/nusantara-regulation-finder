@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EvaluasiRouteImport } from './routes/evaluasi'
+import { Route as PerhitunganRouteImport } from './routes/perhitungan'
+import { Route as PreprocessingRouteImport } from './routes/preprocessing'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EvaluasiRoute = EvaluasiRouteImport.update({
+  id: '/evaluasi',
+  path: '/evaluasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerhitunganRoute = PerhitunganRouteImport.update({
+  id: '/perhitungan',
+  path: '/perhitungan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreprocessingRoute = PreprocessingRouteImport.update({
+  id: '/preprocessing',
+  path: '/preprocessing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/evaluasi': typeof EvaluasiRoute
+  '/perhitungan': typeof PerhitunganRoute
+  '/preprocessing': typeof PreprocessingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/evaluasi': typeof EvaluasiRoute
+  '/perhitungan': typeof PerhitunganRoute
+  '/preprocessing': typeof PreprocessingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/evaluasi': typeof EvaluasiRoute
+  '/perhitungan': typeof PerhitunganRoute
+  '/preprocessing': typeof PreprocessingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/evaluasi' | '/perhitungan' | '/preprocessing'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/evaluasi' | '/perhitungan' | '/preprocessing'
+  id: '__root__' | '/' | '/evaluasi' | '/perhitungan' | '/preprocessing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EvaluasiRoute: typeof EvaluasiRoute
+  PerhitunganRoute: typeof PerhitunganRoute
+  PreprocessingRoute: typeof PreprocessingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/evaluasi': {
+      id: '/evaluasi'
+      path: '/evaluasi'
+      fullPath: '/evaluasi'
+      preLoaderRoute: typeof EvaluasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perhitungan': {
+      id: '/perhitungan'
+      path: '/perhitungan'
+      fullPath: '/perhitungan'
+      preLoaderRoute: typeof PerhitunganRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preprocessing': {
+      id: '/preprocessing'
+      path: '/preprocessing'
+      fullPath: '/preprocessing'
+      preLoaderRoute: typeof PreprocessingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EvaluasiRoute: EvaluasiRoute,
+  PerhitunganRoute: PerhitunganRoute,
+  PreprocessingRoute: PreprocessingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
